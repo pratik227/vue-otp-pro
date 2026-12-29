@@ -95,6 +95,7 @@ export default defineNuxtPlugin((nuxtApp) => {
 | `conditionalClass` | `string[] \| function` | — | Per-input dynamic classes |
 | `containerClass` | `string` | `''` | CSS class for container |
 | `ariaLabel` | `string` | `'OTP Input'` | Accessible label |
+| `inputAriaLabel` | `(index: number) => string` | `undefined` | Per-input accessible label (0-based index); defaults to `` `${ariaLabel} digit ${index + 1}` ``. Use it to translate the per-input label, e.g. `(i) => \`Ziffer ${i + 1} von 6\`` |
 
 ## Events
 

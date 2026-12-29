@@ -26,6 +26,7 @@ const props = withDefaults(
     containerClass?: string
     shouldFocusOrder?: boolean
     ariaLabel?: string
+    inputAriaLabel?: (index: number) => string
   }>(),
   {
     modelValue: '',
@@ -47,6 +48,7 @@ const props = withDefaults(
     containerClass: '',
     shouldFocusOrder: false,
     ariaLabel: 'OTP Input',
+    inputAriaLabel: undefined,
   }
 )
 
@@ -306,7 +308,7 @@ defineExpose({ clear, fill, focus: focusFirst, focusInput })
           { 'just-filled': justFilledIndex === i },
         ]"
         :is-last-child="i === numInputs - 1"
-        :label="`${ariaLabel} digit ${i + 1}`"
+        :label="inputAriaLabel ? inputAriaLabel(i) : `${ariaLabel} digit ${i + 1}`"
         @change="handleChange(i, $event)"
         @keydown="handleKeyDown(i, $event)"
         @paste="handlePaste(i, $event)"

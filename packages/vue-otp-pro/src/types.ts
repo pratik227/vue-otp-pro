@@ -34,6 +34,7 @@ export interface OtpInputProps {
   containerClass?: string
   shouldFocusOrder?: boolean
   ariaLabel?: string
+  inputAriaLabel?: (index: number) => string
 }
 
 export interface OtpInputExpose {
