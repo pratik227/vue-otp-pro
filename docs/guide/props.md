@@ -46,6 +46,7 @@ Complete API reference for the `<OtpInput>` component.
 | `conditionalClass` | `string[] \| (index, value) => string` | — | Per-input classes (array or function) |
 | `containerClass` | `string` | `''` | CSS class for the container |
 | `ariaLabel` | `string` | `'OTP Input'` | Accessible label |
+| `inputAriaLabel` | `(index: number) => string` | `undefined` | Per-input accessible label (0-based index); defaults to `` `${ariaLabel} digit ${index + 1}` ``. Use it to translate the per-input label, e.g. `(i) => \`Ziffer ${i + 1} von 6\`` |
 
 ### Theme Type
 

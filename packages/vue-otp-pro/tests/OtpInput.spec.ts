@@ -155,6 +155,24 @@ describe('OtpInput', () => {
     expect(wrapper.find('.vop').attributes('aria-label')).toBe('Verification code')
   })
 
+  it('uses inputAriaLabel for per-input labels when provided', () => {
+    const wrapper = mount(OtpInput, {
+      props: {
+        numInputs: 3,
+        ariaLabel: 'Sicherheitscode',
+        inputAriaLabel: (index: number) => `Ziffer ${index + 1} von 3`,
+      },
+    })
+    const labels = wrapper.findAll('.vop__input').map((input) => input.attributes('aria-label'))
+    expect(labels).toEqual(['Ziffer 1 von 3', 'Ziffer 2 von 3', 'Ziffer 3 von 3'])
+  })
+
+  it('keeps the default per-input label without inputAriaLabel', () => {
+    const wrapper = mount(OtpInput, { props: { numInputs: 2, ariaLabel: 'Code' } })
+    const labels = wrapper.findAll('.vop__input').map((input) => input.attributes('aria-label'))
+    expect(labels).toEqual(['Code digit 1', 'Code digit 2'])
+  })
+
   it('uses password input type when set', () => {
     const wrapper = mount(OtpInput, { props: { inputType: 'password' } })
     const input = wrapper.find('.vop__input')
